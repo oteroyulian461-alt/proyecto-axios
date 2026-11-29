@@ -1,0 +1,32 @@
+﻿; Gramática del español que entiende el traductor (BNF).
+; Cada regla corresponde a un método de lib/src/espanol/parser_espanol.dart.
+; Las categorías terminales (<sustantivo>, <pronombre>…) salen de la tabla
+; vocabulario_es; los verbos los reconoce la morfología (fase 4).
+
+<oracion>        ::= [ "¿" ] [ <interrogacion> ] [ <sn> ] [ "no" ] [ <clitico> ]
+                     <grupo_verbal> [ <complemento> ] [ "?" ] FIN
+
+<interrogacion>  ::= <interrogativo>
+                   | "cuantos" <sn>        ; también "cuantas"
+
+<complemento>    ::= "a" <sn>             ; "a" personal: "visitar a ustedes"
+                   | <sn>
+
+<sn>             ::= <pronombre>
+                   | [ <articulo> ] [ <posesivo> ] [ <cantidad> ] <sustantivo>
+
+<cantidad>       ::= NUMERO                ; 0..9999 (el normalizador ya pasó las letras a cifras)
+
+<grupo_verbal>   ::= <verbo_conjugado>
+                   | <verbo_ir> "a" <infinitivo>   ; futuro perifrástico: "van a llegar"
+
+<interrogativo>  ::= "que" | "cuando" | "donde" | "cuantos" | "cuantas" | "quien" | "quienes"
+<articulo>       ::= "el" | "la" | "los" | "las" | "un" | "una"
+<posesivo>       ::= "mi" | "mis" | "tu" | "tus" | "su" | "sus" | "nuestro" | "nuestra" | "nuestros" | "nuestras"
+<clitico>        ::= "me" | "te" | "lo" | "nos" | "los" | "les"
+
+; Restricciones que no expresa la BNF (se comprueban en _armar):
+;  * Si el verbo es intransitivo, un <sn> posterior es el sujeto ("¿Cuándo llegan sus naves?").
+;  * Si no hay sujeto, se recupera con la persona del verbo (bitácora #6).
+;  * Con "quién", el interrogativo es el sujeto.
+;  * Un <sn> con "a" delante nunca es el sujeto ("¿Van a la Tierra?").
