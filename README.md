@@ -177,11 +177,12 @@ Unas 110 pruebas automáticas: cada fase por separado, los validadores con las 1
 
 ## Uso de inteligencia artificial
 
-Se usó inteligencia artificial (Claude, de Anthropic) como apoyo en tres aspectos:
+Se usó inteligencia artificial como apoyo en tres aspectos:
 
 - **Comprensión del problema:** interpretar el enunciado, el manual de decodificación y las señales, por ejemplo para identificar que Kethari cuenta en base 6.
 - **Sintaxis de Dart:** resolver dudas del lenguaje y de sus paquetes (`sqlite3`, `test`).
 - **Confirmación del flujo de trabajo:** validar el orden de construcción de las fases, el manejo de ramas en Git y la ejecución de las pruebas.
 
 Las decisiones de diseño, el código y las pruebas fueron revisados y ejecutados por el equipo.
+
 
