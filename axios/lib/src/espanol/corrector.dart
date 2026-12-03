@@ -73,6 +73,7 @@ class Corrector {
       // Atajo: si las longitudes difieren más que el umbral, imposible.
       if ((v.length - palabra.length).abs() > umbral) continue;
       final d = distanciaLevenshtein(palabra, v);
+      if (d > umbral) continue; // fuera del umbral: no es candidata
       if (d < mejor) {
         mejor = d;
         candidatas = [v];

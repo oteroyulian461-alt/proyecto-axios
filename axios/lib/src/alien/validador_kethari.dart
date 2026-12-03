@@ -9,10 +9,10 @@ import 'lexer_alien.dart';
 /// Es independiente del generador: no reutiliza su código, solo el léxico y
 /// las reglas de la BD. Si la frase no cumple, no se transmite (condición 2).
 ///
-///   <oracion> ::= [<interrogativo>] {<sn>} <verbo> [ka]
-///   <sn>      ::= <pronombre> | [<pronombre>] [<numero>] <sustantivo>[-esh]
-///   <verbo>   ::= [nu-] <raiz_verbal> [-ok | -ime]
-///   <numero>  ::= <cifra> {"-" <cifra>}
+//   <oracion> ::= [<interrogativo>] {<sn>} <verbo> [ka]
+//   <sn>      ::= <pronombre> | [<pronombre>] [<numero>] <sustantivo>[-esh]
+//   <verbo>   ::= [nu-] <raiz_verbal> [-ok | -ime]
+//   <numero>  ::= <cifra> {"-" <cifra>}
 class ValidadorKethari {
   static const lengua = 'kethari';
 

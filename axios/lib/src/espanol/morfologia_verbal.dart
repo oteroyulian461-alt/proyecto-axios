@@ -1,4 +1,4 @@
-﻿import '../datos/repositorio_espanol.dart';
+import '../datos/repositorio_espanol.dart';
 import '../modelos/arbol.dart';
 
 /// Resultado de analizar una forma verbal.
@@ -14,7 +14,7 @@ class AnalisisVerbal {
 
   @override
   String toString() =>
-      '$forma → $infinitivo, ${persona}ª ${numero == Numero.singular ? 'sg' : 'pl'}, ${tiempo.name}';
+      '$forma → $infinitivo, $personaª ${numero == Numero.singular ? 'sg' : 'pl'}, ${tiempo.name}';
 }
 
 /// Fase 4: morfología del verbo con reglas propias.
@@ -32,15 +32,13 @@ class MorfologiaVerbal {
 
   MorfologiaVerbal({
     required Iterable<PalabraEs> verbos,
-    required List<Terminacion> terminaciones,
-    required List<FormaIrregular> irregulares,
+    required this._terminaciones,
+    required this._irregulares,
   })  : _infinitivos = verbos.map((v) => v.forma).toSet(),
         _soloFuturoRegular = verbos
             .where((v) => v.rasgos.contains('solo_futuro_regular'))
             .map((v) => v.forma)
-            .toSet(),
-        _terminaciones = terminaciones,
-        _irregulares = irregulares;
+            .toSet();
 
   bool esInfinitivo(String forma) => _infinitivos.contains(forma);
 
@@ -64,7 +62,7 @@ class MorfologiaVerbal {
         for (final i in _irregulares) i.forma,
         for (final inf in _infinitivos)
           for (final t in _terminaciones)
-            if (_generar(inf, t) case final forma?) forma,
+            ?_generar(inf, t),
       };
 
   /// Aplica una terminación a un infinitivo, o null si no corresponde.

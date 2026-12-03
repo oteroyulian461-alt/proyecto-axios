@@ -6,10 +6,10 @@ import 'lexer_alien.dart';
 
 /// Fase 8b: vuelve a LEER una frase Ozh con su propia gramática.
 ///
-///   <oracion> ::= [ʔoka | venu] [ne] <verbo> <particula> {<sn>} [<interrogativo>]
-///   <verbo>   ::= [ʔa-] <raiz_verbal>
-///   <particula> ::= zi | mar | tho          (obligatoria, regla 2)
-///   <sn>      ::= <pronombre> | [<numero>] <sustantivo> [<pronombre>]
+//   <oracion> ::= [ʔoka | venu] [ne] <verbo> <particula> {<sn>} [<interrogativo>]
+//   <verbo>   ::= [ʔa-] <raiz_verbal>
+//   <particula> ::= zi | mar | tho          (obligatoria, regla 2)
+//   <sn>      ::= <pronombre> | [<numero>] <sustantivo> [<pronombre>]
 class ValidadorOzh {
   static const lengua = 'ozh';
 

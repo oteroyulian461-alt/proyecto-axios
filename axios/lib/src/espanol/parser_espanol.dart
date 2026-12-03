@@ -8,7 +8,7 @@ import 'diccionario_espanol.dart';
 import 'morfologia_verbal.dart';
 import 'normalizador.dart';
 
-/// Resultado interno de <grupo_verbal>.
+/// Resultado interno de `<grupo_verbal>`.
 class _GrupoVerbal {
   final String concepto;
   final String infinitivo;
